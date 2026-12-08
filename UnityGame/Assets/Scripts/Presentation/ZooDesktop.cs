@@ -20,7 +20,9 @@ namespace ZooRummel
             GUI.Label(new Rect(35, 22, 340, 28), "ZOO RUMMEL · " + owner);
             if (simulation == null) { GUI.Label(new Rect(35, 110, 1200, 100), message); return; }
             var state = simulation.State;
-            GUI.Label(new Rect(35, 54, 800, 30), $"{state.coins} Taler     {state.feed} Futter     {state.gems} Edelsteine     {state.conservation} Artenschutz     Lager {simulation.StorageUsed}/{simulation.StorageCapacity}");
+            ResourceBadge(new Rect(35, 55, 155, 30), coinIcon, $"{state.coins} Taler", "Taler: Tiere und Gebäude kaufen, Gehege pflegen und ausbauen.");
+            ResourceBadge(new Rect(195, 55, 145, 30), feedIcon, $"{state.feed} Futter", "Futter: Tiere versorgen. Im Futterbeet kostenlos säen und ernten.");
+            GUI.Label(new Rect(345, 55, 495, 30), $"{state.gems} Edelsteine     {state.conservation} Artenschutz     Lager {simulation.StorageUsed}/{simulation.StorageCapacity}");
             DrawBar(new Rect(650, 25, 235, 21), simulation.Level == 100 ? 1 : (state.xp % simulation.Rules.progression.xpPerLevel) / (float)simulation.Rules.progression.xpPerLevel, "Zoo-Level " + simulation.Level, Gold);
             GUI.Label(new Rect(900, 23, 160, 30), cloudConnected ? cloudBusy ? "Wird aktualisiert …" : "Online verbunden" : savingBlocked ? "Gast-Zoo" : saveProblem ? "Speichern fehlgeschlagen" : "Lokal gespeichert", mutedStyle);
             if (GUI.Button(new Rect(1070, 25, 175, 27), reducedMotion ? "Bewegung: reduziert" : "Bewegung: normal"))

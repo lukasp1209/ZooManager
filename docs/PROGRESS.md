@@ -74,3 +74,8 @@ Auf Nutzerwahl ist die Hauptansicht jetzt eine erzeugte fotorealistische Zooübe
 Windows-Release und Entwicklungsbuild wurden mit Unity 6000.3.30f1 erfolgreich erstellt. Der abschließende sichtbare Spieltest besteht **28/28 Prüfungen**: Fotoressourcen und Rechteangaben für alle Arten, tatsächliche bewegte Decoderframes aller drei Clips, Pause bei Minimieren und reduzierter Bewegung, Freigabe beim Schließen, identische Gehegezuordnung beim Bereichswechsel, einmalige Futterbuchung, parallele Fenster, Klicks nach Bildverschiebung/Zoom, F11 und native Vollbild-Hotspots, JsonUtility und sichtbare Bildschirmbilder. Keine Laufzeitfehler und keine Decoderwarnungen nach der Baseline-Konvertierung. Screenshots von Übersicht, Tierfoto, Video und Lager wurden visuell geprüft; Bildproportionen und abgeschnittene Unterschriften dabei korrigiert.
 
 Die vorherigen 108 .NET-Prüfungen wurden in diesem Schritt nicht erneut ausgeführt: Core, Server und Speicherformat blieben unverändert. Unabhängige Spielertests, andere Rechner/Video-Treiber, Mobile und Online-HTTPS-End-to-End bleiben offen. Quellen und Erzeugung stehen in [MEDIA.md](MEDIA.md).
+
+## Ressourcenanzeigen – 08.12.2026
+
+Münz- und Futtersacksymbole ergänzen Ressourcenleiste, Aktionsbuttons und Lagerbestand. Beide behalten ihre Textbeschriftung; Vorräte haben erklärende Tooltips. Windows-Release und Entwicklungsbuild erfolgreich erstellt, alle 28 vorhandenen Unity-Spielprüfungen bestanden. Übersicht und parallele Gehege-/Lagerfenster wurden visuell auf Lesbarkeit und Platz geprüft. Core und Spielregeln bleiben unverändert.
+

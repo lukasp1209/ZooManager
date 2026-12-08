@@ -17,7 +17,8 @@ namespace ZooRummel
             var command = new GameCommand { action = action, key = key, index = index, flag = flag, count = count, price = price };
             string hint = cloudBusy ? "Die letzte Anfrage läuft noch." : mustSync ? "Im Online-Reiter zuerst den Status abgleichen." : ActionHint(command);
             bool enabled = GUI.enabled; GUI.enabled = enabled && string.IsNullOrEmpty(hint);
-            if (GUILayout.Button(new GUIContent(text, hint), GUILayout.MinHeight(36))) Command(command);
+            Texture2D icon = text.Contains("Taler") ? coinIcon : text.Contains("Futter") || action == "feed" || action == "plant" || action == "harvest" ? feedIcon : null;
+            if (GUILayout.Button(new GUIContent(text, icon, hint), GUILayout.MinHeight(36))) Command(command);
             GUI.enabled = enabled;
         }
 
@@ -97,7 +98,7 @@ namespace ZooRummel
             ActionButton($"Lager erweitern · {simulation.Rules.progression.storagePrice * simulation.State.storageLevel} Taler", "storage");
             ActionButton($"Gelände erweitern · {simulation.Rules.progression.landPrice * simulation.State.landLevel} Taler", "land");
             if (!compact) GUILayout.EndHorizontal();
-            GUILayout.BeginHorizontal(); GUILayout.Label("Futter: " + simulation.State.feed, GUILayout.Width(RowLabelWidth));
+            GUILayout.BeginHorizontal(); GUILayout.Label(new GUIContent(" Futter: " + simulation.State.feed, feedIcon, "Vorrat zum Füttern deiner Tiere"), GUILayout.Width(RowLabelWidth));
             ActionButton("1 Futter verkaufen", "sell", "feed", count: 1); GUILayout.EndHorizontal();
             foreach (var item in simulation.State.stock.Where(s => s.count > 0).ToArray())
             {

@@ -26,6 +26,7 @@ namespace ZooRummel
         void PrepareSkin()
         {
             if (dashboardSkin != null) return;
+            PrepareResourceIcons();
             dashboardSkin = Instantiate(GUI.skin);
             dashboardSkin.label.fontSize = 17; dashboardSkin.label.wordWrap = true; dashboardSkin.label.normal.textColor = Ink;
             foreach (var state in new[] { dashboardSkin.toggle.normal, dashboardSkin.toggle.onNormal, dashboardSkin.toggle.hover, dashboardSkin.toggle.onHover, dashboardSkin.toggle.active, dashboardSkin.toggle.onActive, dashboardSkin.toggle.focused, dashboardSkin.toggle.onFocused }) state.textColor = Ink;

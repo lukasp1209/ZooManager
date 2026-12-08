@@ -23,3 +23,8 @@ Lager zeigt Bestände, Verkauf und Ausbau. Kasse zeigt Besucher und Eintrittsein
 **Quellen** öffnet die Urheber- und Lizenzangaben aller Tieraufnahmen. Die mitgelieferten `MEDIA-CREDITS.txt` und `MediaLicenses` enthalten dieselben Herkunftsnachweise und Lizenztexte. Zum Spielen ist keine Internetverbindung erforderlich. Nur vom Spieler angeklickte Quellenlinks öffnen den Browser.
 
 Der Entwicklungsbuild mit **-zoo-smoke** prüft alle Fotoressourcen, Urhebermetadaten, tatsächliche Videodekodierung, Pause/Freigabe, Bild-Hotspots, parallele Fenster, Bereichswechsel, Ressourcenzählung, Speicherung und Vollbildskalierung. Er verwendet ein eigenes temporäres Speicherverzeichnis und beendet sich selbst. Bildprüfungen benötigen ein sichtbares Fenster. Die Testlogik ist in normalen Release-Builds nicht enthalten.
+
+## Ressourcensymbole
+
+Taler werden mit einer goldenen Münze, Futter mit einem Futtersack dargestellt. Die Symbole stehen in der oberen Ressourcenleiste, bei passenden Aktionen und im Futterbestand des Lagers. Beschriftungen bleiben erhalten; beim Darüberfahren über die Vorräte erscheint eine kurze Erklärung. Die Symbole entstehen lokal aus eigenem Zeichencode und brauchen keine zusätzlichen Fonts oder Bilddownloads. Sie werden einmal angelegt und beim Beenden freigegeben.
+
