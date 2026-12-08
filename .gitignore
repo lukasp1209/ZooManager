@@ -32,3 +32,22 @@ Desktop.ini
 *.cache
 *.bak
 *.tmp
+
+## Unity game
+UnityGame/Library/
+UnityGame/Temp/
+UnityGame/Logs/
+UnityGame/UserSettings/
+UnityGame/Builds/
+UnityGame/MemoryCaptures/
+UnityGame/*.csproj
+UnityGame/*.sln
+UnityGame/*.slnx
+!UnityGame/Packages/
+!UnityGame/Packages/manifest.json
+
+## Local cloud service state
+Server/data/
+UnityGame/*.slnx
+!UnityGame/Packages/
+!UnityGame/Packages/manifest.json

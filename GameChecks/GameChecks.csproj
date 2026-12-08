@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>9.0</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="*Checks.cs" />
+    <ProjectReference Include="../GameCore/GameCore.csproj" />
+    <ProjectReference Include="../Server/Server.csproj" />
+    <None Include="../UnityGame/Assets/Resources/rules.json" Link="rules.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,6 +1,10 @@
-﻿# ZooManager
+# ZooManager
 
 ZooManager ist eine moderne WPF-Anwendung zur effizienten Verwaltung von Tierbeständen, Gehegen und Mitarbeiterqualifikationen. Das System ist auf einfache Weitergabe ausgelegt: **Es ist keine separate Datenbankinstallation (z. B. MySQL/SQL Server) erforderlich.**
+
+## Unity-Spielprototyp
+
+Das eigenständige Aufbauspiel zu [PR #13](https://github.com/lukasp1209/ZooManager/pull/13) liegt unter **[UnityGame](UnityGame/README.md)**. Enthalten sind 25 Tierarten, Freischaltungen bis Level 100, Produktion, Aufträge, Personal, Zucht und Saisonaufgaben. Der optionale **[Spielserver](Server/README.md)** ergänzt Online-Spielstände, Handel und Zoo-Verbünde. Startanleitung und Grenzen stehen dort; Umsetzung und Fortschritt unter [docs/PLAN.md](docs/PLAN.md). Die Darstellung nutzt eine erzeugte fotorealistische Zooübersicht, echte Fotos für alle 25 Arten und lokale Clips für die drei Startarten. Bildrechte stehen im Spiel unter Quellen. Unity-Import, Windows-Build und isolierter Spielstart sind geprüft; unabhängige Spielertests stehen noch aus.
 
 ## Funktionen
 
