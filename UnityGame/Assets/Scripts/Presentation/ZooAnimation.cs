@@ -112,11 +112,11 @@ namespace ZooRummel
             }
             else root.localRotation = Quaternion.Slerp(root.localRotation, Quaternion.identity, Time.unscaledDeltaTime * 3);
             root.localPosition = position + new Vector3(0, walking ? Mathf.Abs(Mathf.Sin(t * 7 + seed)) * .025f : 0, 0);
-            int limb = 0;
             foreach (var part in parts)
             {
                 if (part.Transform.name != "Arm" && part.Transform.name != "Bein") continue;
-                float swing = walking ? Mathf.Sin(t * 7 + seed + limb++ * Mathf.PI) * 22 : 0;
+                float phase = (part.Position.x < 0 ? 0 : Mathf.PI) + (part.Transform.name == "Arm" ? Mathf.PI : 0);
+                float swing = walking ? Mathf.Sin(t * 7 + seed + phase) * 22 : 0;
                 if (part.Transform.name == "Arm" && t < cheerUntil) part.Transform.localRotation = part.Rotation * Quaternion.Euler(0, 0, (part.Position.x < 0 ? -1 : 1) * (110 + Mathf.Sin(t * 9) * 20));
                 else part.Transform.localRotation = part.Rotation * Quaternion.Euler(swing, 0, 0);
             }

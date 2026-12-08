@@ -23,6 +23,7 @@ namespace ZooRummel
             float until = Time.realtimeSinceStartup + 10;
             while (!UnityEngine.Rendering.SplashScreen.isFinished && Time.realtimeSinceStartup < until) yield return null;
             yield return new WaitForSecondsRealtime(1);
+            yield return RunManagerSmoke(output);
             if (!SmokeCheck(natureOverview != null && natureCatalog?.entries?.Length == simulation.Rules.species.Length, "Realistische Zooansicht und Medienkatalog für alle 25 Arten geladen")) { EndSmoke(output); yield break; }
             SmokeCheck(view.cullingMask == 0, "Comicwelt ist in der neuen Hauptansicht ausgeblendet");
             SmokeCheck(simulation.Rules.species.All(s => natureCatalog.entries.Any(e => e.speciesId == s.id && !string.IsNullOrEmpty(e.author) && !string.IsNullOrEmpty(e.license) && e.sourceUrl.StartsWith("https://commons.wikimedia.org/") && Resources.Load<Texture2D>(e.resource) != null)), "Alle Tierfotos mit Autor, Lizenz und Quelle vorhanden");

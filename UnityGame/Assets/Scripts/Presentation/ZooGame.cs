@@ -70,6 +70,7 @@ namespace ZooRummel
                 simulation = new ZooSimulation(rules, Now, loaded);
                 BuildWorld();
                 LoadNature();
+                BuildManagerWalk();
                 Save();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
                 if (smoke) StartCoroutine(RunUxSmoke());
@@ -157,6 +158,7 @@ namespace ZooRummel
                 root.SetParent(transform, false); habitatRoots[i] = root;
                 AttachHotspot(root, ZooPlace.Habitat, shown);
                 BuildHabitatContent(speciesIndex, i, habitatRoots[i], oldCount, animalMotions);
+                if (managerRoot != null) { FinishWalkingHabitat(i); navigationDirty = true; }
             }
 
         }
@@ -253,6 +255,7 @@ namespace ZooRummel
                 animal.Tick(habitat.readyAt > simulation.State.lastSeen, habitat.readyAt > 0 && habitat.readyAt <= simulation.State.lastSeen, habitat.mood < 30, reducedMotion);
             }
             UpdateGarden();
+            UpdateManager();
             UpdateOverviewCamera();
             UpdateBuildings();
             view.orthographicSize = reducedMotion ? ZoomSizes[zoom] : Mathf.Lerp(view.orthographicSize, ZoomSizes[zoom], 1 - Mathf.Exp(-8 * Time.unscaledDeltaTime));
@@ -280,6 +283,8 @@ namespace ZooRummel
             foreach (var panel in zooWindows) ReleasePreview(panel);
             foreach (var material in materials.Values) Destroy(material);
             foreach (var texture in uiTextures) Destroy(texture);
+            foreach (var material in walkingMaterials.Values) Destroy(material);
+            foreach (var material in habitatPhotoMaterials) if (material != null) Destroy(material);
             if (dashboardSkin != null) Destroy(dashboardSkin);
         }
     }

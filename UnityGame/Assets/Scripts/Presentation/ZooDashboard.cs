@@ -46,6 +46,8 @@ namespace ZooRummel
         {
             int count = (simulation.State.habitats.Length + 2) / 3;
             page = (page + delta + count) % count; selectedIndex = page * 3; popups.Clear();
+            hasDestination = false;
+            if (navigationLine != null) navigationLine.enabled = false;
             RefreshHabitats();
         }
 
@@ -73,7 +75,7 @@ namespace ZooRummel
 
         Vector2 UiPoint(Vector3 world)
         {
-            if (natureOverview != null) {
+            if (natureOverview != null && !managerMode) {
                 ZooPlace place = world.z < -5 ? world.x > 0 ? ZooPlace.Entrance : ZooPlace.Field : ZooPlace.Habitat;
                 int slot = world.x < -3 ? 0 : world.x > 3 ? 2 : 1;
                 return NaturePoint(NatureAnchor(place, slot)) - Vector2.up * world.y * 8;

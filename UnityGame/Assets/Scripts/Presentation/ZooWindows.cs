@@ -201,7 +201,7 @@ namespace ZooRummel
             GUILayout.Label("Kostenloses Saatgut · " + state.feed + " Futter im Lager");
             if (state.cropReadyAt > 0) DrawBar(GUILayoutUtility.GetRect(panelWidth - 20, 23), TimerProgress(state.cropReadyAt, simulation.Rules.cropSeconds), state.cropReadyAt <= state.lastSeen ? "Futter ist erntereif" : Remaining(state.cropReadyAt), Accent);
             ActionButton(state.cropReadyAt == 0 ? "Futter säen" : "Ernten · +" + simulation.Rules.harvestYield + " Futter", state.cropReadyAt == 0 ? "plant" : "harvest");
-            if (GUILayout.Button("Lager parallel öffnen")) OpenZooWindow(ZooPlace.Warehouse);
+            if (GUILayout.Button(managerMode ? "Weg zum Lager markieren" : "Lager parallel öffnen")) VisitPlace(ZooPlace.Warehouse);
         }
     }
 }

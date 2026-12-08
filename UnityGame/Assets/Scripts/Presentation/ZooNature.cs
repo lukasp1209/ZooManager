@@ -59,7 +59,7 @@ namespace ZooRummel
         }
         void DrawNatureOverview()
         {
-            if (natureOverview == null) return;
+            if (natureOverview == null || managerMode) return;
             GUI.DrawTexture(NatureImageRect, natureOverview, ScaleMode.StretchToFill, false);
             for (int i=0;i<3;i++) {
                 int index=page*3+i; if(index>=simulation.State.habitats.Length) break;
@@ -132,6 +132,12 @@ namespace ZooRummel
         {
             GUILayout.Label("Tieraufnahmen: echte Fotos und Videos von Wikimedia Commons. Lokal gespeichert, auch offline verfügbar.");
             GUILayout.Label("Zooübersicht und Gebäudeausschnitte: mit OpenAI Imagegen erzeugte Szenengrafik. Die Tieraufnahmen sind repräsentative Naturaufnahmen, keine Livekamera deines Geheges.",mutedStyle);
+            GUILayout.Label("Manager-Rundgang: eigene räumliche Geometrie und animierte Figuren. Tierfotos stehen auf Infotafeln; echte Clips lassen sich im Gehegefenster abspielen. Kein fotorealistisches 3D-Tiermodell.",mutedStyle);
+            GUILayout.Label("3D-Oberflächen: Poly Haven · CC0 1.0. Grass Path 3 / Aerial Grass Rock: Rob Tuytel. Wood Planks: Amal Kumar.",mutedStyle);
+            GUILayout.BeginHorizontal();
+            foreach(var texture in new[]{"grass_path_3","aerial_grass_rock","wood_planks"})
+                if(GUILayout.Button(texture)) Application.OpenURL("https://polyhaven.com/a/"+texture);
+            GUILayout.EndHorizontal();
             GUILayout.Label("Fotos: verkleinert und im Spiel beschnitten dargestellt. Videos: stumm auf H.264 / maximal 960 Pixel umgewandelt; beim Feldhasen wurden schwarze Ränder entfernt. Jeweilige Originallizenz gilt weiter.",mutedStyle);
             foreach(var e in natureCatalog.entries) {
                 GUILayout.Space(10); GUILayout.Label(e.speciesId+": "+e.title);

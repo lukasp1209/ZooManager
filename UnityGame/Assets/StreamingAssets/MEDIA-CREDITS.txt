@@ -174,3 +174,19 @@ CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
 https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg
 Foto SHA256: A6069D5DA91896D625F0F9B9777B3481951945A420D46A286DC9F4E4B40C7CA9
 
+Manager-Rundgang: eigene Geometrie und animierte Figuren; Tierfotos auf Infotafeln.
+Oberfläche: Grass Path 3 - Rob Tuytel
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+https://polyhaven.com/a/grass_path_3
+Textur SHA256: 71B0A514BBB65A0EC2731E82B6BAD0BB3A1E089CB671CF697BFE53F75F5DA943
+
+Oberfläche: Wood Planks - Amal Kumar
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+https://polyhaven.com/a/wood_planks
+Textur SHA256: 3B0669F683E4BF10F5A55A381CFA9669A7B8DFD921901829DAA3B35ACC2BBDEC
+
+Oberfläche: Aerial Grass Rock - Rob Tuytel
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+https://polyhaven.com/a/aerial_grass_rock
+Textur SHA256: 57B8041BFE0D0F01430E4DBAAD45E7DDDDF0A9FC97317F90DBC51F7B0D9E1B5D
+

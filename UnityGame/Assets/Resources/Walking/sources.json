@@ -1,0 +1,31 @@
+{
+  "entries": [
+    {
+      "id": "grass_path_3",
+      "name": "Grass Path 3",
+      "authors": "Rob Tuytel",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://polyhaven.com/a/grass_path_3",
+      "sha256": "71B0A514BBB65A0EC2731E82B6BAD0BB3A1E089CB671CF697BFE53F75F5DA943"
+    },
+    {
+      "id": "wood_planks",
+      "name": "Wood Planks",
+      "authors": "Amal Kumar",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://polyhaven.com/a/wood_planks",
+      "sha256": "3B0669F683E4BF10F5A55A381CFA9669A7B8DFD921901829DAA3B35ACC2BBDEC"
+    },
+    {
+      "id": "aerial_grass_rock",
+      "name": "Aerial Grass Rock",
+      "authors": "Rob Tuytel",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://polyhaven.com/a/aerial_grass_rock",
+      "sha256": "57B8041BFE0D0F01430E4DBAAD45E7DDDDF0A9FC97317F90DBC51F7B0D9E1B5D"
+    }
+  ]
+}

@@ -67,3 +67,9 @@ Nahansichten haben eigene RenderTextures und rein visuelle Modellkopien. Alle Ak
 Bis zu sechs Fenster begrenzen den Grafikbedarf. Minimierte Kameras rendern nicht weiter; Schließen entfernt Modellkopie und Kamera und gibt die RenderTexture frei. Fensterklicks sind von Weltklicks getrennt. Gehege und Lager passen standardmäßig nebeneinander; fester Header und Navigation bleiben erreichbar.
 
 Der Build braucht keine neuen externen Pakete. Die bisherigen Speicherdaten und der Serververtrag bleiben unverändert. Das Windows-Testprogramm prüft zusätzlich echte Gehege-/Gebäuderays, einzelne Tierauswahl, gleichzeitige Fenster, einen Bereichswechsel mit offener Vorschau und den Vollbildwechsel bei tatsächlicher Monitorauflösung.
+
+## Manager-Rundgang
+
+Auf ausdrücklichen Folgeauftrag ist die Standardperspektive jetzt eine sichtbare Managerfigur mit Verfolgerkamera. Eine reine Hintergrundgrafik eignet sich nicht für frei begehbare Perspektiven; deshalb nutzt der Rundgang eigene 3D-Geometrie mit natürlich beleuchteten CC0-Oberflächen. Die bisherigen Medien bleiben als Fotokarte, Infotafeln und Gehegeaufnahmen verfügbar. Prozedurale Figuren erlauben Gelenkanimationen ohne neue Modell-/Rig-Importer oder Paketabhängigkeiten; sie sind ausdrücklich keine fotorealistischen Menschenmodelle.
+
+WASD/Pfeile bewegen einen CharacterController mit Schwerkraft, E öffnet physische Orte nur in der Nähe. Geöffnete Fenster pausieren die Figur und halten Text- und Verwaltungsbedienung sicher. M wechselt die Ansicht, ohne Position oder Spielstand zurückzusetzen. Der frei bewegliche Kameraabstand wird vor Hindernissen begrenzt. Markierte Wege verwenden eine aus Collider-Prüfungen gebildete Rasterkarte mit Breitensuche; bei Positionswechsel wird der verbleibende Weg neu berechnet, bei Gehegeumbauten die Kollisionskarte erneuert. Es gibt keine automatische Spielerbewegung. Die kleinen festen Zoobereiche benötigen dafür kein zusätzliches Navigationspaket.

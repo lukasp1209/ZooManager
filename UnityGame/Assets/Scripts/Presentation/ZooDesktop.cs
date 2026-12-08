@@ -34,9 +34,10 @@ namespace ZooRummel
             if (GUI.Button(new Rect(380, 23, 40, 28), "◀")) ChangePage(-1);
             GUI.Label(new Rect(430, 25, 150, 26), $"Bereich {page + 1}/{(state.habitats.Length + 2) / 3}");
             if (GUI.Button(new Rect(585, 23, 40, 28), "▶")) ChangePage(1);
-            if (GUI.Button(new Rect(850, 59, 38, 27), "−")) zoom = Math.Max(0, zoom - 1);
-            if (GUI.Button(new Rect(893, 59, 125, 27), "Übersicht")) { overviewTarget = new Vector3(0, 0, 1); naturePan = Vector2.zero; zoom = 1; }
-            if (GUI.Button(new Rect(1023, 59, 38, 27), "+")) zoom = Math.Min(ZoomSizes.Length - 1, zoom + 1);
+            if (GUI.Button(new Rect(850, 59, 38, 27), "−")) { if (managerMode) managerDistance = Mathf.Min(7, managerDistance + .5f); else zoom = Math.Max(0, zoom - 1); }
+            if (GUI.Button(new Rect(893, 59, 125, 27), managerMode ? "Karte · M" : "Rundgang · M")) SetManagerMode(!managerMode);
+            if (GUI.Button(new Rect(1023, 59, 38, 27), "+")) { if (managerMode) managerDistance = Mathf.Max(2.5f, managerDistance - .5f); else zoom = Math.Min(ZoomSizes.Length - 1, zoom + 1); }
+            DrawManagerHud();
             DrawPlaceSigns(); DrawPopups();
             GUI.Box(new Rect(20, 680, 1240, 50), "");
             GUILayout.BeginArea(new Rect(29, 687, 1222, 36)); GUILayout.BeginHorizontal();
@@ -54,7 +55,7 @@ namespace ZooRummel
 
         void DockButton(string title, ZooPlace place, int ready = 0)
         {
-            if (GUILayout.Button(title + (ready > 0 ? " (" + ready + ")" : ""), GUILayout.Height(35))) OpenZooWindow(place);
+            if (GUILayout.Button(title + (ready > 0 ? " (" + ready + ")" : ""), GUILayout.Height(35))) VisitPlace(place);
         }
 
         void DrawPlaceSigns()
@@ -72,11 +73,15 @@ namespace ZooRummel
 
         void DrawPlaceSign(string title, Vector3 position, ZooPlace place, int index = -1)
         {
-            var point = natureOverview != null ? NaturePoint(NatureAnchor(place, index)) : UiPoint(position);
+            if (managerMode) {
+                position = StationPoint(place, index) + Vector3.up * 2.5f;
+                if (view.WorldToScreenPoint(position).z <= 0) return;
+            }
+            var point = natureOverview != null && !managerMode ? NaturePoint(NatureAnchor(place, index)) : UiPoint(position);
             float width = Mathf.Clamp(dashboardSkin.button.CalcSize(new GUIContent(title)).x + 16, 90, 190);
             var bounds = new Rect(point.x - width / 2, point.y - 16, width, 32);
             if (!MapRect.Contains(point) || IsUiBlocked(point) || zooWindows.Any(w => DisplayBounds(w).Overlaps(bounds))) return;
-            if (GUI.Button(bounds, new GUIContent(title, "Anklicken: " + title + " öffnen"))) OpenZooWindow(place, index);
+            if (GUI.Button(bounds, new GUIContent(title, managerMode ? "In der Nähe öffnen; sonst Weg markieren" : "Anklicken: " + title + " öffnen"))) VisitPlace(place, index);
         }
     }
 }

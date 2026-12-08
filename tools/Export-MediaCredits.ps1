@@ -24,4 +24,15 @@ foreach($entry in $catalog.entries) {
     $lines.Add('Video SHA256: '+(Get-FileHash $video -Algorithm SHA256).Hash)
     $lines.Add('')
 }
+$walking = Join-Path $workspace 'UnityGame/Assets/Resources/Walking/sources.json'
+if (Test-Path -LiteralPath $walking) {
+    $lines.Add('Manager-Rundgang: eigene Geometrie und animierte Figuren; Tierfotos auf Infotafeln.')
+    foreach($entry in (Get-Content $walking -Raw | ConvertFrom-Json).entries) {
+        $lines.Add('Oberfläche: '+$entry.name+' - '+$entry.authors)
+        $lines.Add($entry.license+' '+$entry.licenseUrl)
+        $lines.Add($entry.sourceUrl)
+        $lines.Add('Textur SHA256: '+$entry.sha256)
+        $lines.Add('')
+    }
+}
 $lines | Set-Content (Join-Path $workspace 'UnityGame/Assets/StreamingAssets/MEDIA-CREDITS.txt') -Encoding utf8

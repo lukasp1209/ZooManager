@@ -12,7 +12,7 @@ Eigenständiges Aufbauspiel zu [PR #13](https://github.com/lukasp1209/ZooManager
 
 ## Vollbild und mehrere Zoo-Fenster
 
-Der Zoo füllt die Spielfläche und startet im randlosen Vollbild. **F11** wechselt in den Fenstermodus zurück. Gehege, Lagerhaus, Besucherkasse und Futterbeet sind direkt anklickbar. Es können bis zu sechs verschiebbare Spiel-Fenster gleichzeitig offen bleiben. Im Gehegefenster stehen echte Tierfotos für alle 25 Arten bereit. Ziege, Feldhase und Huhn haben zusätzlich echte Videoaufnahmen mit Wiedergabesteuerung. Ein Fotoklick vergrößert den Ausschnitt. Fenster am Titel ziehen, mit **−** minimieren, mit **×** oder **Esc** schließen. **Mausrad** zoomt, **rechte Maustaste ziehen** verschiebt die Zooansicht.
+Der Zoo startet mit einer sichtbaren Managerfigur und Verfolgerkamera im randlosen Vollbild. **WASD/Pfeile** laufen, **linke Shift-Taste** beschleunigt, **rechte Maustaste ziehen** dreht die Kamera. Ein Ortsklick markiert den Weg; vor Ort öffnet **E** das Gehege, Lager, Futterbeet oder die Besucherkasse. Offene Fenster pausieren die Laufsteuerung. **M** schaltet zur bisherigen Fotokarte und zurück. **F11** wechselt in den Fenstermodus zurück. Gehege, Lagerhaus, Besucherkasse und Futterbeet sind direkt anklickbar. Es können bis zu sechs verschiebbare Spiel-Fenster gleichzeitig offen bleiben. Im Gehegefenster stehen echte Tierfotos für alle 25 Arten bereit. Ziege, Feldhase und Huhn haben zusätzlich echte Videoaufnahmen mit Wiedergabesteuerung. Ein Fotoklick vergrößert den Ausschnitt. Fenster am Titel ziehen, mit **−** minimieren, mit **×** oder **Esc** schließen. **Mausrad** verändert im Rundgang den Kameraabstand und in der Karte die Zoomstufe. **Rechte Maustaste ziehen** verschiebt nur in der Karte die Ansicht.
 
 Lager, Kasse und Futterbeet zeigen Ausschnitte der erzeugten fotorealistischen Zooübersicht. Sämtliche Spielsysteme bleiben über die untere Leiste erreichbar. Oben rechts kann Bewegung reduziert werden. Details stehen in [Bedienung und Animationen](../docs/UX.md).
 
@@ -67,3 +67,9 @@ Die Zooübersicht ist eine mit OpenAI Imagegen erzeugte Szenengrafik. Die Tierfo
 Alle Medien funktionieren offline. Unter **Quellen** stehen Autor, Lizenz und Links zu den Originalen. [Mediennachweise](Assets/StreamingAssets/MEDIA-CREDITS.txt) und Lizenztexte liegen auch im Spielpaket. Fotos bleiben unter ihrer jeweiligen Lizenz; Videokonvertierungen behalten insbesondere die jeweilige CC-BY-SA-Lizenz. Die Übersicht und Gebäudeausschnitte sind ausdrücklich als erzeugt gekennzeichnet.
 
 Reimport: `tools/Import-NaturePhotos.ps1`, `tools/Import-NatureVideos.ps1 -Ffmpeg <Pfad>` und anschließend `tools/Export-MediaCredits.ps1`. Die Videoquelle des Feldhasen enthält schwarze Ränder; der dokumentierte Zuschnitt entfernt diese. FFmpeg wird nur zur Assetvorbereitung benötigt, nicht zum Spielen.
+
+## Begehbarer Manager-Modus
+
+Der Rundgang nutzt eigene 3D-Geometrie, eine gelenkig animierte Figur, CharacterController-Kollisionen und eine Verfolgerkamera mit Hindernisprüfung. Markierte Wege werden aus den tatsächlichen Kollisionen der Umgebung berechnet. Kamera und Managerposition bleiben beim Kartenwechsel erhalten. Die Position startet beim nächsten Spielstart wieder am Eingang; Wirtschaftsstände werden unverändert gespeichert.
+
+Die Figur und Besucher sind prozedural gebaut, keine fotorealistischen Personenmodelle. Die echten Tieraufnahmen bleiben als Infotafeln und Foto-/Videoansichten erhalten. Oberflächen für Gras, Wege und Holz stammen von Poly Haven unter CC0; Quellen stehen im Spiel und in den Mediennachweisen. Texturen können mit `tools/Import-WalkingTextures.ps1` erneut importiert werden.

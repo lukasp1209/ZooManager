@@ -81,3 +81,15 @@ Details: [UX und Animationen](UX.md).
 - [x] Windows-Tests mit echter Videodekodierung und Vollbild-Hotspots
 
 Die vorherigen Häkchen für animierte 3D-Nahkameras dokumentieren den früheren Stand; die ausgelieferte Hauptansicht nutzt jetzt die vom Nutzer gewählte Foto-/Video-Darstellung.
+
+## Ausbau – Managerperspektive
+
+- [x] Sichtbare Managerfigur mit Laufanimation und kamerabezogener WASD-/Pfeilsteuerung
+- [x] Verfolgerkamera mit Blicksteuerung, Abstand und Hindernisprüfung
+- [x] Begehbare räumliche Umgebung mit natürlichen Oberflächen und festen Kollisionen
+- [x] Goldene, aus Kollisionen berechnete Wegmarkierung zu Gehegen, Kasse, Lager und Futterbeet
+- [x] Vor-Ort-Interaktion mit E und Pause der Figur während Fensterbedienung
+- [x] Kartenwechsel mit erhaltener Position und bisherigen Tierfotos/-videos
+- [x] Tatsächliches Ablaufen der berechneten Wege im Windows-Spieltest
+
+Offen bleiben insbesondere frei animierbare fotorealistische Tiermodelle und endgültige Personen-/Umgebungsassets. Der Rundgang ist spielbar; die 3D-Grafik hat weiterhin Prototypcharakter.
